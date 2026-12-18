@@ -255,6 +255,13 @@ $totalFiles = (int) db()->query('SELECT COUNT(*) FROM files')->fetchColumn();
                                             </td>
                                             <td data-label="Aksi" class="col-actions">
                                                 <div class="row-actions">
+                                                    <button type="button" class="btn btn-sm btn-ghost" data-copy="<?= e($note['content']) ?>">
+                                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                            <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                                        </svg>
+                                                        <span data-copy-label>Salin</span>
+                                                    </button>
                                                     <a class="btn btn-sm btn-ghost" href="catatan-view?id=<?= (int) $note['id'] ?>">Lihat</a>
                                                     <a class="btn btn-sm btn-ghost" href="edit-note?id=<?= (int) $note['id'] ?>">Edit</a>
                                                     <form method="post" action="admin-notes" class="inline-form">
