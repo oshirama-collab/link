@@ -1,0 +1,18 @@
+Options -Indexes
+
+<FilesMatch "\.(db|sqlite|sqlite3)$">
+    Require all denied
+</FilesMatch>
+
+# URL bersih tanpa .php (contoh: /berkas -> berkas.php)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Jika pengunjung membuka alamat .php, alihkan ke versi bersih
+    RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.php[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-z0-9-]+)/?$ $1.php [L,QSA]
+</IfModule>
