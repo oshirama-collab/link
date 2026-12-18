@@ -218,11 +218,13 @@ $totalFiles = (int) db()->query('SELECT COUNT(*) FROM files')->fetchColumn();
                         </div>
                     </div>
 
+                    <form method="post" action="admin-notes" id="bulk-form" class="bulk-form">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="action" value="bulk_delete">
+                    </form>
+
                     <div class="table-wrap">
-                        <form method="post" action="admin-notes" id="bulk-form" class="bulk-form">
-                            <?= csrf_field() ?>
-                            <input type="hidden" name="action" value="bulk_delete">
-                            <table class="data-table">
+                        <table class="data-table">
                                 <thead>
                                     <tr>
                                         <th class="col-checkbox"><input type="checkbox" id="select-all" aria-label="Pilih semua"></th>
@@ -236,7 +238,7 @@ $totalFiles = (int) db()->query('SELECT COUNT(*) FROM files')->fetchColumn();
                                     <?php foreach ($notes as $note): ?>
                                         <?php $isPublicNote = (int) $note['is_public'] === 1; ?>
                                         <tr data-search-item data-search="<?= e($note['title'] . ' ' . $note['content']) ?>">
-                                            <td data-label="Pilih" class="col-checkbox"><input type="checkbox" name="ids[]" value="<?= (int) $note['id'] ?>" class="row-checkbox" data-id="<?= (int) $note['id'] ?>"></td>
+                                            <td data-label="Pilih" class="col-checkbox"><input type="checkbox" form="bulk-form" name="ids[]" value="<?= (int) $note['id'] ?>" class="row-checkbox" data-id="<?= (int) $note['id'] ?>"></td>
                                             <td data-label="Judul">
                                                 <span class="cell-title"><?= e($note['title']) ?></span>
                                                 <span class="cell-date"><?= e(format_date_id($note['created_at'], true)) ?></span>
@@ -253,6 +255,7 @@ $totalFiles = (int) db()->query('SELECT COUNT(*) FROM files')->fetchColumn();
                                             </td>
                                             <td data-label="Aksi" class="col-actions">
                                                 <div class="row-actions">
+                                                    <a class="btn btn-sm btn-ghost" href="catatan-view?id=<?= (int) $note['id'] ?>">Lihat</a>
                                                     <a class="btn btn-sm btn-ghost" href="edit-note?id=<?= (int) $note['id'] ?>">Edit</a>
                                                     <form method="post" action="admin-notes" class="inline-form">
                                                         <?= csrf_field() ?>
@@ -274,7 +277,6 @@ $totalFiles = (int) db()->query('SELECT COUNT(*) FROM files')->fetchColumn();
                                     <?php endforeach; ?>
                                 </tbody>
                             </table>
-                        </form>
                     </div>
                 <?php endif; ?>
             </section>

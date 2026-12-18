@@ -22,17 +22,25 @@
         });
     });
 
+    document.querySelectorAll('button[data-confirm]').forEach(function (button) {
+        button.addEventListener('click', function (event) {
+            if (!window.confirm(button.getAttribute('data-confirm'))) {
+                event.preventDefault();
+            }
+        });
+    });
+
     // Bulk selection functionality
     var bulkForm = document.getElementById('bulk-form');
     if (bulkForm) {
         var selectAll = document.getElementById('select-all');
-        var rowCheckboxes = bulkForm.querySelectorAll('.row-checkbox');
+        var rowCheckboxes = document.querySelectorAll('.row-checkbox');
         var bulkToolbar = document.getElementById('bulk-toolbar');
         var selectedCount = document.getElementById('selected-count');
         var bulkClear = document.getElementById('bulk-clear');
 
         function updateToolbar() {
-            var checked = bulkForm.querySelectorAll('.row-checkbox:checked');
+            var checked = document.querySelectorAll('.row-checkbox:checked');
             var count = checked.length;
             selectedCount.textContent = count;
             if (count > 0) {
@@ -70,6 +78,48 @@
             });
         }
     }
+
+    document.querySelectorAll('[data-copy]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var text = button.getAttribute('data-copy') || '';
+            var label = button.querySelector('[data-copy-label]');
+            var original = label ? label.textContent : '';
+
+            function showCopied() {
+                if (label) {
+                    label.textContent = 'Tersalin!';
+                    window.setTimeout(function () {
+                        label.textContent = original;
+                    }, 1600);
+                }
+            }
+
+            function fallbackCopy() {
+                var area = document.createElement('textarea');
+                area.value = text;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+
+                try {
+                    document.execCommand('copy');
+                    showCopied();
+                } catch (error) {
+                    window.prompt('Salin catatan secara manual:', text);
+                }
+
+                document.body.removeChild(area);
+            }
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(showCopied).catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+        });
+    });
 
     function normalizeText(value) {
         return (value || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();

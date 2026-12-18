@@ -203,11 +203,13 @@ $totalNotes = (int) db()->query('SELECT COUNT(*) FROM notes')->fetchColumn();
                         </div>
                     </div>
 
+                    <form method="post" action="admin-links" id="bulk-form" class="bulk-form">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="action" value="bulk_delete">
+                    </form>
+
                     <div class="table-wrap">
-                        <form method="post" action="admin-links" id="bulk-form" class="bulk-form">
-                            <?= csrf_field() ?>
-                            <input type="hidden" name="action" value="bulk_delete">
-                            <table class="data-table">
+                        <table class="data-table">
                                 <thead>
                                     <tr>
                                         <th class="col-checkbox"><input type="checkbox" id="select-all" aria-label="Pilih semua"></th>
@@ -221,7 +223,7 @@ $totalNotes = (int) db()->query('SELECT COUNT(*) FROM notes')->fetchColumn();
                                     <?php foreach ($links as $link): ?>
                                         <?php $isVisible = (int) $link['is_visible'] === 1; ?>
                                         <tr data-search-item data-search="<?= e($link['title'] . ' ' . $link['url']) ?>">
-                                            <td data-label="Pilih" class="col-checkbox"><input type="checkbox" name="ids[]" value="<?= (int) $link['id'] ?>" class="row-checkbox" data-id="<?= (int) $link['id'] ?>"></td>
+                                            <td data-label="Pilih" class="col-checkbox"><input type="checkbox" form="bulk-form" name="ids[]" value="<?= (int) $link['id'] ?>" class="row-checkbox" data-id="<?= (int) $link['id'] ?>"></td>
                                             <td data-label="Judul">
                                                 <span class="cell-title"><?= e($link['title']) ?></span>
                                                 <span class="cell-date"><?= e(format_date_id($link['created_at'], true)) ?></span>
@@ -259,7 +261,6 @@ $totalNotes = (int) db()->query('SELECT COUNT(*) FROM notes')->fetchColumn();
                                     <?php endforeach; ?>
                                 </tbody>
                             </table>
-                        </form>
                     </div>
                 <?php endif; ?>
             </section>

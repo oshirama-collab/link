@@ -124,6 +124,22 @@ $totalFiles = (int) db()->query('SELECT COUNT(*) FROM files WHERE is_visible = 1
                         <div class="note-content"><?= nl2br(e($note['content'])) ?></div>
                         <div class="link-card-foot">
                             <span class="link-date">Ditulis <?= e(format_date_id($note['created_at'], true)) ?></span>
+                            <div class="note-actions">
+                                <button type="button" class="btn btn-sm btn-ghost" data-copy="<?= e($note['content']) ?>">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                    <span data-copy-label>Salin</span>
+                                </button>
+                                <a class="btn btn-sm btn-primary" href="catatan-view?id=<?= (int) $note['id'] ?>">
+                                    Lihat
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M5 12h14"></path>
+                                        <path d="m13 6 6 6-6 6"></path>
+                                    </svg>
+                                </a>
+                            </div>
                         </div>
                     </article>
                 <?php endforeach; ?>
